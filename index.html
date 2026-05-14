@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="프리미엄 온라인 쇼핑몰 - 최고의 상품을 저렴한 가격에 구매하세요.">
+    <meta name="keywords" content="온라인쇼핑, 패션, 의류, 할인, 판매">
+    <meta name="author" content="E-Commerce Store">
+    <meta property="og:title" content="프리미엄 온라인 쇼핑몰">
+    <meta property="og:description" content="최신 상품을 지금 쇼핑하세요!">
+    <meta property="og:type" content="website">
+    
+    <title>프리미엄 온라인 쇼핑몰 | 최고의 상품, 최저가</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="sticky top-0 z-50 bg-white shadow-md">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between mb-4">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-gradient-to-r from-purple-600 to-pink-600 rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-xl">S</span>
+                    </div>
+                    <span class="font-bold text-xl hidden sm:inline">SHOP</span>
+                </div>
+
+                <!-- Search Bar -->
+                <div class="hidden md:flex flex-1 mx-8 max-w-xl">
+                    <div class="w-full relative">
+                        <input 
+                            type="text" 
+                            id="searchInput" 
+                            placeholder="상품을 검색하세요..." 
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600"
+                        >
+                        <button class="absolute right-2 top-2 bg-purple-600 text-white px-4 py-1 rounded hover:bg-purple-700">
+                            🔍
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cart & Account Icons -->
+                <div class="flex items-center space-x-4">
+                    <button id="cartBtn" class="relative text-2xl hover:text-purple-600">
+                        🛒
+                        <span id="cartCount" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                    </button>
+                    <button class="text-2xl hover:text-purple-600">👤</button>
+                </div>
+            </div>
+
+            <!-- Navigation Menu -->
+            <nav class="flex justify-center space-x-8 text-sm md:text-base">
+                <a href="#home" class="font-semibold text-purple-600 hover:text-pink-600 transition">홈</a>
+                <a href="#best" class="font-semibold text-gray-700 hover:text-purple-600 transition">베스트</a>
+                <a href="#new" class="font-semibold text-gray-700 hover:text-purple-600 transition">신상품</a>
+                <a href="#sale" class="font-semibold text-gray-700 hover:text-purple-600 transition">세일</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="relative h-96 md:h-full bg-gradient-to-r from-purple-600 to-pink-600 text-white flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <svg viewBox="0 0 100 100" class="w-full h-full">
+                <circle cx="20" cy="20" r="15" fill="white"/>
+                <circle cx="80" cy="80" r="20" fill="white"/>
+                <circle cx="50" cy="50" r="10" fill="white"/>
+            </svg>
+        </div>
+
+        <div class="relative z-10 text-center px-4">
+            <h1 class="text-4xl md:text-6xl font-bold mb-4">새로운 컬렉션</h1>
+            <p class="text-lg md:text-2xl mb-8 opacity-90">최신 트렌드의 상품을 지금 만나보세요</p>
+            <button class="bg-white text-purple-600 font-bold px-8 py-3 rounded-lg hover:bg-gray-100 transition text-lg">
+                지금 쇼핑하기
+            </button>
+        </div>
+
+        <!-- Hero Background Image -->
+        <div class="absolute right-0 top-0 w-1/2 h-full opacity-20">
+            <svg viewBox="0 0 400 400" class="w-full h-full">
+                <rect x="50" y="50" width="100" height="150" fill="white" rx="10"/>
+                <circle cx="100" cy="80" r="15" fill="white"/>
+                <rect x="250" y="100" width="120" height="180" fill="white" rx="10"/>
+                <circle cx="310" cy="140" r="20" fill="white"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- PRODUCT GRID -->
+    <section id="products" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">인기 상품</h2>
+            <p class="text-center text-gray-600 mb-12">고품질의 상품을 합리적인 가격에 구매하세요</p>
+
+            <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Products will be generated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWSLETTER POPUP -->
+    <div id="newsletterPopup" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-lg p-8 max-w-md w-full mx-4 relative animate-slideIn">
+            <button id="closeNewsletter" class="absolute top-4 right-4 text-gray-500 text-2xl hover:text-gray-700">✕</button>
+
+            <h2 class="text-2xl font-bold mb-2 text-center">특별한 할인을 받으세요!</h2>
+            <p class="text-gray-600 text-center mb-6">뉴스레터에 구독하고 10% 할인 쿠폰을 받으세요</p>
+
+            <form id="newsletterForm" class="space-y-4">
+                <input 
+                    type="email" 
+                    placeholder="이메일을 입력하세요" 
+                    required
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600"
+                >
+                <button type="submit" class="w-full bg-purple-600 text-white font-bold py-2 rounded-lg hover:bg-purple-700 transition">
+                    구독하기
+                </button>
+            </form>
+
+            <button id="noThanks" class="w-full mt-4 text-gray-600 hover:text-gray-800 transition">
+                다음에 하겠습니다
+            </button>
+        </div>
+    </div>
+
+    <!-- CART SIDEBAR -->
+    <div id="cartSidebar" class="fixed right-0 top-0 w-full md:w-96 h-full bg-white shadow-lg z-40 transform translate-x-full transition-transform duration-300">
+        <div class="p-6 h-full flex flex-col">
+            <div class="flex justify
